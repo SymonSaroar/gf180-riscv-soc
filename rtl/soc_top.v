@@ -38,7 +38,7 @@ module soc_top (
   // ---------------- masters ----------------
   wire        boot_done;
   wire [31:0] i_addr, i_rdata, s_irdata, c_irdata;
-  wire        c_hit;
+  wire        c_hit, s_ivalid;
   wire [31:0] ic_araddr;
   wire        ic_arvalid, ic_rready;
   reg         f_sdram;                      // the fetch in flight is from SDRAM
@@ -54,7 +54,7 @@ module soc_top (
 
   rv32i u_cpu (
     .clk(clk), .rst(rst || !boot_done),
-    .i_addr(i_addr), .i_rdata(i_rdata), .i_valid(!f_sdram || c_hit),
+    .i_addr(i_addr), .i_rdata(i_rdata), .i_valid(f_sdram ? c_hit : s_ivalid),
     .m_awaddr(c_awaddr), .m_awvalid(c_awvalid), .m_awready(m_awready[0]),
     .m_wdata(c_wdata), .m_wstrb(c_wstrb), .m_wvalid(c_wvalid), .m_wready(m_wready[0]),
     .m_bvalid(m_bvalid[0]), .m_bready(c_bready),
@@ -100,7 +100,7 @@ module soc_top (
     .bvalid(s_bvalid[0]), .bready(s_bready[0]),
     .araddr(s_araddr), .arvalid(s_arvalid[0]), .arready(s_arready[0]),
     .rdata(s0_rdata), .rvalid(s_rvalid[0]), .rready(s_rready[0]),
-    .i_addr(i_addr), .i_rdata(s_irdata)
+    .i_addr(i_addr), .i_rdata(s_irdata), .i_valid(s_ivalid)
   );
 
   // master 1 is shared: the boot loader only writes, the cache only reads after boot

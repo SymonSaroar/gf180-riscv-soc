@@ -1,6 +1,6 @@
-// Instruction cache for SDRAM code: direct-mapped, 64 lines of 32 bytes, data in a 2 KB SRAM macro.
+// Instruction cache for SDRAM code: direct-mapped, 64 lines of 32 bytes, data in a 2 KB single-port SRAM.
 // Lookup has the same timing as the SRAM: address in one cycle, data and hit the next.
-// A miss refills the line with 8 AXI4-Lite reads.
+// A miss refills the line with 8 AXI4-Lite reads; a refill write takes the port and that cycle's lookup misses.
 module icache (
   input             clk,
   input             rst,
@@ -19,7 +19,9 @@ module icache (
   reg  [13:0] tag [0:63];
   reg  [63:0] valid;
   wire  [5:0] qi = q[10:5];
-  assign hit = valid[qi] && tag[qi] == q[24:11];
+  wire        match = valid[qi] && tag[qi] == q[24:11];
+  reg         wq;                 // the lookup of q lost the port to a refill write
+  assign hit = match && !wq;
 
   // refill
   reg         fill, ar_wait, done;
@@ -31,7 +33,8 @@ module icache (
   wire   wr      = fill && rvalid;
 
   always @(posedge clk) begin
-    q <= addr;
+    q  <= addr;
+    wq <= wr;
     if (rst) begin
       valid   <= 64'b0;
       k       <= 3'd0;
@@ -41,7 +44,7 @@ module icache (
     end else begin
       done <= 1'b0;
       if (done) valid[line[5:0]] <= 1'b1;     // one cycle after the last word is written
-      if (!fill && !done && q[31] && !hit) begin
+      if (!fill && !done && q[31] && !match) begin
         fill    <= 1'b1;
         ar_wait <= 1'b1;
         line    <= q[31:5];
@@ -59,17 +62,12 @@ module icache (
     end
   end
 
-  sky130_sram_2kbyte_1rw1r_32x512_8 mem (
-    .clk0   (clk),
-    .csb0   (!wr),
-    .web0   (1'b0),
-    .wmask0 (4'hf),
-    .addr0  ({line[5:0], k}),
-    .din0   (rdata_m),
-    .dout0  (),
-    .clk1   (clk),
-    .csb1   (rst),
-    .addr1  (addr[10:2]),
-    .dout1  (rdata)
+  sram_2k mem (
+    .clk  (clk),
+    .cen  (rst),
+    .we   ({4{wr}}),
+    .addr (wr ? {line[5:0], k} : addr[10:2]),
+    .din  (rdata_m),
+    .dout (rdata)
   );
 endmodule

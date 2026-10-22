@@ -1,6 +1,8 @@
-export PDK_ROOT ?= $(HOME)/.volare
-SRAM_V := $(PDK_ROOT)/sky130A/libs.ref/sky130_sram_macros/verilog/sky130_sram_2kbyte_1rw1r_32x512_8.v
-IO_V   := $(PDK_ROOT)/sky130A/libs.ref/sky130_fd_io/verilog
+export PDK_ROOT := $(HOME)/.ciel
+export PDK     := gf180mcuD
+SRAM   := $(PDK_ROOT)/$(PDK)/libs.ref/gf180mcu_fd_ip_sram/verilog/gf180mcu_fd_ip_sram__sram512x8m8wm1
+SRAM_V := $(SRAM).v
+IO_V   := $(HOME)/.volare/sky130A/libs.ref/sky130_fd_io/verilog
 RTL    := $(wildcard rtl/*.v)
 CROSS  := riscv64-unknown-elf-
 B      := build
@@ -28,12 +30,12 @@ $(B)/fw/fw.hex: $(wildcard tb/fw/*.S tb/fw/*.c tb/fw/*.ld)
 
 sim: fw
 	iverilog -g2012 -s tb_soc -DUSE_POWER_PINS -DFUNCTIONAL -o $(B)/tb_soc \
-	  tb/tb_soc.v tb/spi_flash.v tb/sram_model.v tb/sdram_model.v $(RTL) $(IO_V)/sky130_ef_io.v $(IO_V)/sky130_fd_io.v
+	  tb/tb_soc.v tb/spi_flash.v $(SRAM_V) tb/sdram_model.v $(RTL) $(IO_V)/sky130_ef_io.v $(IO_V)/sky130_fd_io.v
 	vvp -n $(B)/tb_soc $(SIMARGS)
 
 lint:
 	verilator --lint-only -Wall -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-PINCONNECTEMPTY \
-	  --top-module soc_top $(filter-out rtl/chip_top.v,$(RTL)) $(SRAM_V) 2>&1 | grep -v sky130_sram || true
+	  --top-module soc_top lint.vlt $(filter-out rtl/chip_top.v,$(RTL)) $(SRAM)__blackbox.v
 
 clean:
 	rm -rf $(B)
@@ -137,7 +139,7 @@ $(OUT)/sky130_ef_io_gls.v: tb/pad_gls.py
 gls: gls0 gls1
 gls0 gls1: gls%: fw $(OUT)/primitives_%.v $(OUT)/sky130_ef_io_gls.v
 	iverilog -g2012 -s tb_soc -DGLS -DFUNCTIONAL -DUNIT_DELAY=#1 -o $(OUT)/tb_$@ \
-	  tb/tb_soc.v tb/spi_flash.v tb/sram_model.v tb/sdram_model.v \
+	  tb/tb_soc.v tb/spi_flash.v $(SRAM_V) tb/sdram_model.v \
 	  $(OUT)/primitives_$*.v $(SC_V)/sky130_fd_sc_hd.v $(OUT)/chip_top.v \
 	  $(OUT)/sky130_ef_io_gls.v $(IO_V)/sky130_fd_io.v
 	vvp -n $(OUT)/tb_$@ +progress=$(OUT)/$@.time | sed 's/^/$@: /'
@@ -147,7 +149,7 @@ gls0 gls1: gls%: fw $(OUT)/primitives_%.v $(OUT)/sky130_ef_io_gls.v
 gls_sdf: fw $(OUT)/primitives_0.v $(OUT)/sky130_ef_io_gls.v
 	python3 sta/sdf_iverilog.py $(OUT)/chip_top.sdf $(OUT)/chip_top_iverilog.sdf $(OUT)/chip_top_pads.v
 	iverilog -g2012 -gspecify -ginterconnect -s tb_soc -s sdf_pads -DGLS -DSDF='"$(OUT)/chip_top_iverilog.sdf"' \
-	  -o $(OUT)/tb_gls_sdf tb/tb_soc.v tb/spi_flash.v tb/sram_model.v tb/sdram_model.v \
+	  -o $(OUT)/tb_gls_sdf tb/tb_soc.v tb/spi_flash.v $(SRAM_V) tb/sdram_model.v \
 	  $(OUT)/primitives_0.v $(SC_V)/sky130_fd_sc_hd.v $(OUT)/chip_top.final.v \
 	  $(OUT)/sky130_ef_io_gls.v $(IO_V)/sky130_fd_io.v $(OUT)/chip_top_pads.v
 	vvp -n $(OUT)/tb_gls_sdf +progress=$(OUT)/gls_sdf.time

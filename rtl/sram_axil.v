@@ -1,4 +1,5 @@
-// 2 KB SRAM. Port 0 (RW) is an AXI4-Lite slave, port 1 (R) serves instruction fetch.
+// 2 KB SRAM shared by an AXI4-Lite slave and instruction fetch. A bus access takes the port;
+// the fetch in that cycle returns with i_valid low.
 module sram_axil (
   input         clk,
   input         rst,
@@ -18,17 +19,21 @@ module sram_axil (
   output reg    rvalid,
   input         rready,
   input  [31:0] i_addr,
-  output [31:0] i_rdata
+  output [31:0] i_rdata,
+  output reg    i_valid       // i_rdata holds the word at the previous i_addr
 );
   reg  [8:0] ra;
   wire       wr  = awvalid && wvalid && !bvalid;
   wire       rd  = arvalid && !rvalid;
   wire       hold = rvalid && !rready;        // read again so dout stays valid
+  wire       bus  = wr || rd || hold;
   assign awready = wr;
   assign wready  = wr;
   assign arready = rd;
+  assign i_rdata = rdata;
 
   always @(posedge clk) begin
+    i_valid <= !rst && !bus;
     if (rst) begin
       rvalid <= 1'b0;
       bvalid <= 1'b0;
@@ -39,17 +44,12 @@ module sram_axil (
     end
   end
 
-  sky130_sram_2kbyte_1rw1r_32x512_8 mem (
-    .clk0   (clk),
-    .csb0   (!(wr || rd || hold)),
-    .web0   (!wr),
-    .wmask0 (wstrb),
-    .addr0  (wr ? awaddr[10:2] : rd ? araddr[10:2] : ra),
-    .din0   (wdata),
-    .dout0  (rdata),
-    .clk1   (clk),
-    .csb1   (rst),
-    .addr1  (i_addr[10:2]),
-    .dout1  (i_rdata)
+  sram_2k mem (
+    .clk  (clk),
+    .cen  (rst),
+    .we   (wr ? wstrb : 4'b0),
+    .addr (wr ? awaddr[10:2] : rd ? araddr[10:2] : hold ? ra : i_addr[10:2]),
+    .din  (wdata),
+    .dout (rdata)
   );
 endmodule
