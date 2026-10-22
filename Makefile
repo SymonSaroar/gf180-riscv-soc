@@ -1,5 +1,7 @@
 export PDK_ROOT := $(HOME)/.ciel
 export PDK     := gf180mcuD
+export SCL     ?= gf180mcu_fd_sc_mcu7t5v0
+export TOP     ?= chip_top
 SRAM   := $(PDK_ROOT)/$(PDK)/libs.ref/gf180mcu_fd_ip_sram/verilog/gf180mcu_fd_ip_sram__sram512x8m8wm1
 SRAM_V := $(SRAM).v
 IO_V   := $(PDK_ROOT)/$(PDK)/libs.ref/gf180mcu_fd_io/verilog/gf180mcu_fd_io.v
