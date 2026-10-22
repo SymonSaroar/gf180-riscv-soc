@@ -145,7 +145,9 @@ module rv32i (
   reg  signed [33:0] p_ll, p_lh, p_hl, p_hh;
   reg         [63:0] m_p;
   reg          [1:0] m_ph;              // 1: partial products registered, 2: sum registered
-  wire signed [65:0] mp = p_ll + (p_lh <<< 16) + (p_hl <<< 16) + (p_hh <<< 32);
+  wire        [65:0] x_ll = {{32{p_ll[33]}}, p_ll}, x_lh = {{32{p_lh[33]}}, p_lh};
+  wire        [65:0] x_hl = {{32{p_hl[33]}}, p_hl}, x_hh = {{32{p_hh[33]}}, p_hh};
+  wire        [65:0] mp = x_ll + (x_lh << 16) + (x_hl << 16) + (x_hh << 32);
   // divide: 32 iterations of restoring division on magnitudes
   wire        d_s   = !f3[0];
   wire        neg_a = d_s && x1[31];
@@ -231,8 +233,8 @@ module rv32i (
   integer i;
   always @(posedge clk) begin
     for (i = 1; i < 32; i = i + 1) begin
-      if (e_we && rd == i)       rf[i] <= e_wd;
-      else if (ld_we && w_rd == i) rf[i] <= ld_data;
+      if (e_we && rd == i[4:0])       rf[i] <= e_wd;
+      else if (ld_we && w_rd == i[4:0]) rf[i] <= ld_data;
     end
   end
 

@@ -12,7 +12,7 @@ module intc #(parameter N = 2) (
   output            irq
 );
   reg [N-1:0] en;
-  assign prdata = paddr[2] ? en : src;
+  assign prdata = {{(32-N){1'b0}}, paddr[2] ? en : src};
   assign irq    = |(src & en);
 
   always @(posedge clk)
