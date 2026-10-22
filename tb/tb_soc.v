@@ -5,8 +5,8 @@ module tb_soc;
   reg  clk_r = 0, mclk_r = 0, rst_r = 0, rx_r = 1;
   wire clk = clk_r, mclk = mclk_r, rst_n = rst_r, uart_rx = rx_r;
   wire uart_tx, spi_cs_n, spi_sclk, spi_mosi, spi_miso;
-  wire [15:0] gpio;
-  pulldown gpio_pd [15:0] (gpio);
+  wire  [7:0] gpio;
+  pulldown gpio_pd [7:0] (gpio);
   always #5 clk_r = !clk_r;
   always #5 mclk_r = !mclk_r;
 
@@ -16,12 +16,12 @@ module tb_soc;
   wire [15:0] dq;
 
 `ifndef GLS
-  supply1 vccd, vddio, vdda;
-  supply0 vssd, vssio, vssa;
+  supply1 DVDD;
+  supply0 DVSS;
 `endif
   chip_top dut (
 `ifndef GLS
-    .vccd(vccd), .vssd(vssd), .vddio(vddio), .vssio(vssio), .vdda(vdda), .vssa(vssa),
+    .DVDD(DVDD), .DVSS(DVSS),
 `endif
     .clk(clk), .rst_n(rst_n), .uart_tx(uart_tx), .uart_rx(uart_rx), .gpio(gpio),
     .spi_cs_n(spi_cs_n), .spi_sclk(spi_sclk), .spi_mosi(spi_mosi), .spi_miso(spi_miso),
@@ -72,7 +72,7 @@ module tb_soc;
 
   // send 'Z' when firmware asks for it
   initial begin
-    wait (gpio === 16'h00a0);
+    wait (gpio === 8'ha0);
     d = "Z";
     rx_r = 0; #BIT;
     for (j = 0; j < 8; j = j + 1) begin rx_r = d[j]; #BIT; end
@@ -80,7 +80,7 @@ module tb_soc;
   end
 
   // the result, once every pad has switched
-  always @(gpio) if (gpio[15:8] === 8'ha5) begin
+  always @(gpio) if (gpio[7:1] === 7'h28) begin
     #100;
     $display("\n%s at %0d ns (SDRAM protocol errors: %0d)",
              gpio[0] && sdram.errors == 0 ? "TEST PASSED" : "TEST FAILED", $time, sdram.errors);

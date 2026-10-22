@@ -2,7 +2,7 @@ export PDK_ROOT := $(HOME)/.ciel
 export PDK     := gf180mcuD
 SRAM   := $(PDK_ROOT)/$(PDK)/libs.ref/gf180mcu_fd_ip_sram/verilog/gf180mcu_fd_ip_sram__sram512x8m8wm1
 SRAM_V := $(SRAM).v
-IO_V   := $(HOME)/.volare/sky130A/libs.ref/sky130_fd_io/verilog
+IO_V   := $(PDK_ROOT)/$(PDK)/libs.ref/gf180mcu_fd_io/verilog/gf180mcu_fd_io.v
 RTL    := $(wildcard rtl/*.v)
 CROSS  := riscv64-unknown-elf-
 B      := build
@@ -30,7 +30,7 @@ $(B)/fw/fw.hex: $(wildcard tb/fw/*.S tb/fw/*.c tb/fw/*.ld)
 
 sim: fw
 	iverilog -g2012 -s tb_soc -DUSE_POWER_PINS -DFUNCTIONAL -o $(B)/tb_soc \
-	  tb/tb_soc.v tb/spi_flash.v $(SRAM_V) tb/sdram_model.v $(RTL) $(IO_V)/sky130_ef_io.v $(IO_V)/sky130_fd_io.v
+	  tb/tb_soc.v tb/spi_flash.v $(SRAM_V) tb/sdram_model.v $(RTL) $(IO_V)
 	vvp -n $(B)/tb_soc $(SIMARGS)
 
 lint:
