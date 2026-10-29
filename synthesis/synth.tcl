@@ -19,10 +19,14 @@ read_liberty -lib $lib
 read_liberty -lib $sram
 read_verilog -lib $io
 read_verilog {*}[glob rtl/*.v]
+# flat names joined with '_', so no netlist or SDF name needs escaping
+synth -top $top -run :coarse
+yosys proc
+flatten -separator _
 # Booth multipliers, Kogge-Stone carry for adders and comparators
-synth -top $top -flatten -booth -run :fine
+synth -top $top -booth -run coarse:fine
 techmap -map +/techmap.v -map +/choices/kogge-stone.v
-synth -top $top -flatten -run fine:
+synth -top $top -run fine:
 dfflibmap -liberty $lib {*}$dont_use
 abc -D [expr {$period * 1000}] -liberty $lib {*}$dont_use
 setundef -zero
