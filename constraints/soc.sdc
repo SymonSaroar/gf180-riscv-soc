@@ -1,11 +1,17 @@
-create_clock -name clk  -period 10 [get_ports clk]
-create_clock -name mclk -period 10 [get_ports mclk]
+create_clock -name clk  -period 25 [get_ports clk]
+create_clock -name mclk -period 25 [get_ports mclk]
 create_generated_clock -name sdram_clk -source [get_ports mclk] -divide_by 1 [get_ports sdram_clk]
 set_clock_uncertainty 0.25 [all_clocks]
+# on-chip variation: 5% on every cell and wire delay
+set_timing_derate -early 0.95
+set_timing_derate -late 1.05
+# design rules from the PDK flow
+set_max_transition 3 [current_design]
+set_max_fanout 10 [current_design]
 
 # clock domain crossings: bounded delay, no phase relationship
-set_max_delay 10 -ignore_clock_latency -from [get_clocks clk] -to [get_clocks mclk]
-set_max_delay 10 -ignore_clock_latency -from [get_clocks mclk] -to [get_clocks clk]
+set_max_delay 25 -ignore_clock_latency -from [get_clocks clk] -to [get_clocks mclk]
+set_max_delay 25 -ignore_clock_latency -from [get_clocks mclk] -to [get_clocks clk]
 set_false_path -hold -from [get_clocks clk] -to [get_clocks {mclk sdram_clk}]
 set_false_path -hold -from [get_clocks {mclk sdram_clk}] -to [get_clocks clk]
 
@@ -35,6 +41,5 @@ set_output_delay -clock sdram_clk -max  1.5 $sdram_out
 set_output_delay -clock sdram_clk -min -0.8 $sdram_out
 set_input_delay  -clock sdram_clk -max  6.4 [get_ports {sdram_dq[*]}]
 set_input_delay  -clock sdram_clk -min  3.7 [get_ports {sdram_dq[*]}]
-# read data is captured on the falling edge of mclk a cycle and a half after the SDRAM clock edge
-set_multicycle_path -setup 2 -from [get_ports {sdram_dq[*]}] -to [get_clocks mclk]
+# read data is captured on the rising edge of mclk a cycle after the SDRAM clock edge
 
