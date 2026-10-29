@@ -7,6 +7,8 @@ The SoC from sky130-riscv-soc `main` moves to GlobalFoundries GF180MCU (`gf180mc
 | SKY130 import | 11.928 | 13,233 / 12,484 |
 | Single-port GF180 SRAMs | 12.001 | 13,233 / 12,484 |
 | GF180 pads, eight GPIOs | 11.980 | 13,233 / 12,548 |
+| 40 MHz clocks, rising-edge SDRAM read capture | 19.965 | 13,198 / 12,541 |
+| Accelerator slot | 20.772 | 13,198 / 12,484 |
 
 ## SRAM
 
@@ -46,3 +48,15 @@ The hot slow corner is the worst at both voltages. At ss 125 °C nearly every re
 The SDRAM and the SPI flash are 3.3 V parts, so the chip runs at 3.3 V. The 9-track library is 13 to 15% faster and draws 11% more power, 30% more in the flops. The chip uses `gf180mcu_fd_sc_mcu7t5v0`.
 
 The SRAMs take 62% of the power because all eight macros read every cycle. Enabling each memory only for its accesses (CEN from the fetch address and the bus) made the test time out at the first fetch from SDRAM, with "CEN is not reset, memory is not operational" from the I-cache macros. CEN glitches to X and to 0 for zero time when reset ends, and the model's power-up detector (`cen_dly = #100 CEN`) keeps the glitch value and misses the real falling edge. CEN follows reset again.
+
+## Clocks
+
+The spec sets `clk` and `mclk` to 40 MHz at the typical corner and 20 MHz at the slow corner. The testbench and firmware run at 40 MHz. The SDRAM power-up wait is 4000 cycles (100 µs at 40 MHz) and refresh comes every 150 cycles (7.5 µs at 20 MHz).
+
+At 40 MHz the first run timed out with the CPU's pc at X. Every fetch from SDRAM had its upper halfword X. The SKY130 controller captured read data on the falling edge 1.5 cycles after the SDRAM clock edge, which suited 100 MHz with the SKY130 pad delays. At 25 ns per cycle that edge comes at 37.5 ns: the low half took the second beat and the high half took the released bus.
+
+The read window at the capture flop runs from the clock-out path plus tAC to the next SDRAM edge plus the clock-out path plus tOH. With the fd_io pad delays (2.7 to 4.5 ns per output pad at tt) it spans roughly 10 to 35 ns at the fast corner and 22 to 47 ns at the slow corner. The rising edge one cycle after the SDRAM edge sits inside it at 20 and 40 MHz, so the controller now samples there and the falling-edge input register is gone. Cache refills return one `mclk` cycle sooner, and the cold benchmark drops by 35 cycles.
+
+## Accelerator slot
+
+The interconnect has a fourth slave at `0x2000_0000` (`addr[29]`) for the machine-health accelerator. The interrupt controller takes it as source 2, and a GPIO ALT register gives pins 0, 1, 3 and 4 to its outputs. Pins 2, 5 and 6 feed its inputs straight from the pads. `mhs_accel.v` answers the ID register and keeps the sensor pins idle; spec v1 fixes the ports, bus behaviour, clock, pins and size. The firmware reads the ID and checks that the accelerator's idle chip select reaches GPIO 3 through the alternate function.
