@@ -3,13 +3,13 @@
 // Word address map: row = w[22:10], bank = w[9:8], column = {w[7:0], beat}.
 module sdram_ctrl #(
   parameter CL     = 3,
-  parameter T_INIT = 10000,   // power-up wait, cycles (100 us at 100 MHz)
+  parameter T_INIT = 4000,    // power-up wait, cycles (100 us at 40 MHz)
   parameter T_RP   = 2,
   parameter T_RCD  = 2,
   parameter T_RFC  = 7,
   parameter T_MRD  = 2,
   parameter T_WR   = 2,
-  parameter T_REFI = 480      // refresh interval, cycles (7.7 us at 62.5 MHz)
+  parameter T_REFI = 150      // refresh interval, cycles (7.5 us at 20 MHz)
 ) (
   input             clk,
   input             rst,
@@ -49,8 +49,8 @@ module sdram_ctrl #(
   reg [31:0] wd;
   reg  [3:0] ws;
 
-  reg [15:0] dq_q;                 // read data, one cycle after the falling-edge capture
-  reg [CL+4:0] rdv;                // read issued, shifted once per cycle
+  reg [15:0] dq_q;                 // read data, sampled a cycle after the SDRAM clock edge
+  reg [CL+3:0] rdv;                // read issued, shifted once per cycle
   reg [15:0] lo;
 
   wire done_wait = cnt == 0;
@@ -60,7 +60,7 @@ module sdram_ctrl #(
 
   always @(posedge clk) begin
     dq_q   <= dq_in;
-    rdv    <= {rdv[CL+3:0], 1'b0};
+    rdv    <= {rdv[CL+2:0], 1'b0};
     r_push <= 1'b0;
     cmd(NOP);
     dq_oe  <= 1'b0;
@@ -80,8 +80,8 @@ module sdram_ctrl #(
       else refcnt <= refcnt - 1;
 
       // read data: beat 0 then beat 1
-      if (rdv[CL+3]) lo <= dq_q;
-      if (rdv[CL+4]) begin r_push <= 1'b1; r_data <= {dq_q, lo}; end
+      if (rdv[CL+2]) lo <= dq_q;
+      if (rdv[CL+3]) begin r_push <= 1'b1; r_data <= {dq_q, lo}; end
 
       if (done_wait) case (st)
         S_INIT: begin cmd(PRE); a <= 13'h400; cnt <= T_RP - 1;  st <= S_REF1; end

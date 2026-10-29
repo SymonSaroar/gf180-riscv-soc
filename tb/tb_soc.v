@@ -7,8 +7,8 @@ module tb_soc;
   wire uart_tx, spi_cs_n, spi_sclk, spi_mosi, spi_miso;
   wire  [7:0] gpio;
   pulldown gpio_pd [7:0] (gpio);
-  always #5 clk_r = !clk_r;
-  always #5 mclk_r = !mclk_r;
+  always #12.5 clk_r = !clk_r;
+  always #12.5 mclk_r = !mclk_r;
 
   wire        sdram_clk, sdram_cke, sdram_cs_n, sdram_ras_n, sdram_cas_n, sdram_we_n;
   wire  [1:0] sdram_ba, sdram_dqm;
@@ -46,9 +46,9 @@ module tb_soc;
     if ($test$plusargs("vcd")) begin $dumpfile("tb_soc.vcd"); $dumpvars(0, tb_soc); end
     #200 rst_r = 1;
 `ifdef GLS
-    #40_000_000 $display("TIMEOUT"); $finish;
+    #100_000_000 $display("TIMEOUT"); $finish;
 `else
-    #40_000_000 $display("TIMEOUT pc=%h", dut.u_core.u_cpu.pc); $finish;
+    #100_000_000 $display("TIMEOUT pc=%h", dut.u_core.u_cpu.pc); $finish;
 `endif
   end
 
