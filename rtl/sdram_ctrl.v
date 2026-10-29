@@ -3,13 +3,13 @@
 // Word address map: row = w[22:10], bank = w[9:8], column = {w[7:0], beat}.
 module sdram_ctrl #(
   parameter CL     = 3,
-  parameter T_INIT = 4000,    // power-up wait, cycles (100 us at 40 MHz)
+  parameter T_INIT = 3200,    // power-up wait, cycles (100 us at 32 MHz)
   parameter T_RP   = 2,
   parameter T_RCD  = 2,
   parameter T_RFC  = 7,
   parameter T_MRD  = 2,
   parameter T_WR   = 2,
-  parameter T_REFI = 150      // refresh interval, cycles (7.5 us at 20 MHz)
+  parameter T_REFI = 120      // refresh interval, cycles (7.5 us at 16 MHz)
 ) (
   input             clk,
   input             rst,

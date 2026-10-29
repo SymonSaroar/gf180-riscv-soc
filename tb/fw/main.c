@@ -6,7 +6,7 @@
 #define TIMER 0x10003000
 #define INTC  0x10004000
 #define SDRAM 0x80000000
-#define CLK_HZ 40000000
+#define CLK_HZ 32000000
 
 int isa_test(void);
 extern volatile unsigned char _start[];
