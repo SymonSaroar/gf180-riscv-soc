@@ -1,0 +1,2 @@
+run,clock_ns,wns_ns,tns_ns,whs_ns,viol_endpoints,hold_viol,slew_viol,slew_waived,cap_viol,fmax_mhz,wns_mclk_ns,fmax_mclk_mhz,wns_ss_ns,fmax_ss_mhz,fmax_mclk_ss_mhz,wns_ssc_ns,whs_ff_ns,whs_ffh_ns,hold_viol_ff,die_um,util_pct,place_density,power_mw,ir_drop_mv,grt_congestion,route_drc,antenna_nets,magic_drc,klayout_drc,klayout_antenna,density,lvs,em_viol,lec
+01-signoff,31.25/31.25,1.313,0.000,0.527,0,0,0,51,0,33.4,6.877,41.0,0.327,16.1,21.4,18.879,0.175,0.351,0,3932x5122,23,0.5000,110.85,0.19,0,0,0,0,0,0,0,match,0,equivalent

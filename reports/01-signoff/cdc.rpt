@@ -1,0 +1,339 @@
+Startpoint: _41380_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _40464_ (rising edge-triggered flip-flop clocked by mclk)
+Path Group: path delay
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00 ^ _41380_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.05    1.05 v _41380_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.35    2.39 v _26464_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)
+   1.25    3.65 ^ _26466_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi221_4)
+   0.57    4.21 ^ wire4635/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.17    4.38 v _26468_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi21_1)
+   0.00    4.38 v _40464_/D (gf180mcu_fd_sc_mcu7t5v0__dffq_4)
+           4.38   data arrival time
+
+  31.25   31.25   max_delay
+  -0.41   30.84   library setup time
+          30.84   data required time
+---------------------------------------------------------
+          30.84   data required time
+          -4.38   data arrival time
+---------------------------------------------------------
+          26.46   slack (MET)
+
+
+Startpoint: _41436_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _40460_ (rising edge-triggered flip-flop clocked by mclk)
+Path Group: path delay
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00 ^ _41436_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.26    1.26 ^ _41436_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   0.31    1.57 v _31967_/ZN (gf180mcu_fd_sc_mcu7t5v0__clkinv_1)
+   0.69    2.25 ^ _26436_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai211_2)
+   0.56    2.81 v _26437_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai211_4)
+   0.87    3.68 ^ _26438_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_1)
+   0.54    4.22 ^ _26439_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.00    4.22 ^ _40460_/D (gf180mcu_fd_sc_mcu7t5v0__dffq_4)
+           4.22   data arrival time
+
+  31.25   31.25   max_delay
+  -0.35   30.90   library setup time
+          30.90   data required time
+---------------------------------------------------------
+          30.90   data required time
+          -4.22   data arrival time
+---------------------------------------------------------
+          26.67   slack (MET)
+
+
+Startpoint: _41446_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _40470_ (rising edge-triggered flip-flop clocked by mclk)
+Path Group: path delay
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00 ^ _41446_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.27    1.27 ^ _41446_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   0.25    1.52 v _31945_/ZN (gf180mcu_fd_sc_mcu7t5v0__clkinv_1)
+   0.65    2.17 ^ _26502_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai211_1)
+   0.56    2.73 v _26503_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai211_2)
+   0.92    3.65 ^ _26504_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand3_1)
+   0.53    4.18 ^ _26505_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.00    4.18 ^ _40470_/D (gf180mcu_fd_sc_mcu7t5v0__dffq_4)
+           4.18   data arrival time
+
+  31.25   31.25   max_delay
+  -0.34   30.91   library setup time
+          30.91   data required time
+---------------------------------------------------------
+          30.91   data required time
+          -4.18   data arrival time
+---------------------------------------------------------
+          26.74   slack (MET)
+
+
+Startpoint: _41438_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _40462_ (rising edge-triggered flip-flop clocked by mclk)
+Path Group: path delay
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00 ^ _41438_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.30    1.30 ^ _41438_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   0.27    1.57 v _31889_/ZN (gf180mcu_fd_sc_mcu7t5v0__clkinv_1)
+   0.46    2.03 ^ _26452_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai211_1)
+   0.51    2.55 v _26453_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai211_1)
+   0.96    3.51 ^ _26455_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_2)
+   0.57    4.08 ^ _26456_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.00    4.08 ^ _40462_/D (gf180mcu_fd_sc_mcu7t5v0__dffq_4)
+           4.08   data arrival time
+
+  31.25   31.25   max_delay
+  -0.36   30.89   library setup time
+          30.89   data required time
+---------------------------------------------------------
+          30.89   data required time
+          -4.08   data arrival time
+---------------------------------------------------------
+          26.82   slack (MET)
+
+
+Startpoint: _41377_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _40461_ (rising edge-triggered flip-flop clocked by mclk)
+Path Group: path delay
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00 ^ _41377_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.08    1.08 v _41377_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   0.30    1.38 ^ _26444_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_1)
+   0.40    1.79 v _26445_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai211_1)
+   0.60    2.39 ^ _26446_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai211_1)
+   0.67    3.06 v _26447_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_2)
+   0.83    3.89 v _26448_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.00    3.89 v _40461_/D (gf180mcu_fd_sc_mcu7t5v0__dffq_4)
+           3.89   data arrival time
+
+  31.25   31.25   max_delay
+  -0.40   30.85   library setup time
+          30.85   data required time
+---------------------------------------------------------
+          30.85   data required time
+          -3.89   data arrival time
+---------------------------------------------------------
+          26.97   slack (MET)
+
+
+Startpoint: _41625_ (rising edge-triggered flip-flop clocked by mclk)
+Endpoint: _39333_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: path delay
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00 ^ _41625_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.07    1.07 v _41625_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.58    2.65 v _36754_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)
+   1.16    3.81 ^ _36757_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi22_1)
+   0.83    4.64 v _36758_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_2)
+   1.21    5.85 v _36763_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.58    6.43 ^ _36764_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi21_4)
+   0.84    7.27 ^ load_slew2797/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.76    8.04 ^ fanout2795/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.70    8.74 ^ load_slew2796/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   1.00    9.74 v _36765_/ZN (gf180mcu_fd_sc_mcu7t5v0__clkinv_1)
+   1.03   10.77 v fanout2592/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.97   11.74 ^ _36768_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_4)
+   0.37   12.11 v _38393_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai31_4)
+   0.68   12.79 v wire2266/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.81   13.60 v fanout2264/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.77   14.37 v fanout2262/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.73   15.09 v fanout2260/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.55   15.65 v load_slew2261/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.72   16.37 v _21272_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.67   17.04 v _21273_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.00   17.04 v _39333_/D (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+          17.04   data arrival time
+
+  31.25   31.25   max_delay
+  -0.37   30.88   library setup time
+          30.88   data required time
+---------------------------------------------------------
+          30.88   data required time
+         -17.04   data arrival time
+---------------------------------------------------------
+          13.84   slack (MET)
+
+
+Startpoint: _41625_ (rising edge-triggered flip-flop clocked by mclk)
+Endpoint: _39397_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: path delay
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00 ^ _41625_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.07    1.07 v _41625_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.58    2.65 v _36754_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)
+   1.16    3.81 ^ _36757_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi22_1)
+   0.83    4.64 v _36758_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_2)
+   1.21    5.85 v _36763_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.58    6.43 ^ _36764_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi21_4)
+   0.84    7.27 ^ load_slew2797/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.76    8.04 ^ fanout2795/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.70    8.74 ^ load_slew2796/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   1.00    9.74 v _36765_/ZN (gf180mcu_fd_sc_mcu7t5v0__clkinv_1)
+   1.03   10.77 v fanout2592/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.97   11.74 ^ _36768_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_4)
+   0.37   12.11 v _38393_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai31_4)
+   0.68   12.79 v wire2266/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.81   13.60 v fanout2264/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.77   14.37 v fanout2262/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.73   15.09 v fanout2260/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.55   15.65 v load_slew2261/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.72   16.36 v _21496_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.67   17.04 v _21497_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.00   17.04 v _39397_/D (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+          17.04   data arrival time
+
+  31.25   31.25   max_delay
+  -0.37   30.88   library setup time
+          30.88   data required time
+---------------------------------------------------------
+          30.88   data required time
+         -17.04   data arrival time
+---------------------------------------------------------
+          13.84   slack (MET)
+
+
+Startpoint: _41625_ (rising edge-triggered flip-flop clocked by mclk)
+Endpoint: _39301_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: path delay
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00 ^ _41625_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.07    1.07 v _41625_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.58    2.65 v _36754_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)
+   1.16    3.81 ^ _36757_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi22_1)
+   0.83    4.64 v _36758_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_2)
+   1.21    5.85 v _36763_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.58    6.43 ^ _36764_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi21_4)
+   0.84    7.27 ^ load_slew2797/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.76    8.04 ^ fanout2795/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.70    8.74 ^ load_slew2796/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   1.00    9.74 v _36765_/ZN (gf180mcu_fd_sc_mcu7t5v0__clkinv_1)
+   1.03   10.77 v fanout2592/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.97   11.74 ^ _36768_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_4)
+   0.37   12.11 v _38393_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai31_4)
+   0.68   12.79 v wire2266/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.81   13.60 v fanout2264/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.77   14.37 v fanout2262/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.73   15.09 v fanout2260/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.55   15.65 v load_slew2261/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.71   16.35 v _21172_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.67   17.02 v _21173_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.00   17.02 v _39301_/D (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+          17.02   data arrival time
+
+  31.25   31.25   max_delay
+  -0.37   30.88   library setup time
+          30.88   data required time
+---------------------------------------------------------
+          30.88   data required time
+         -17.02   data arrival time
+---------------------------------------------------------
+          13.86   slack (MET)
+
+
+Startpoint: _41625_ (rising edge-triggered flip-flop clocked by mclk)
+Endpoint: _39429_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: path delay
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00 ^ _41625_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.07    1.07 v _41625_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.58    2.65 v _36754_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)
+   1.16    3.81 ^ _36757_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi22_1)
+   0.83    4.64 v _36758_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_2)
+   1.21    5.85 v _36763_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.58    6.43 ^ _36764_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi21_4)
+   0.84    7.27 ^ load_slew2797/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.76    8.04 ^ fanout2795/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.70    8.74 ^ load_slew2796/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   1.00    9.74 v _36765_/ZN (gf180mcu_fd_sc_mcu7t5v0__clkinv_1)
+   1.03   10.77 v fanout2592/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.97   11.74 ^ _36768_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_4)
+   0.37   12.11 v _38393_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai31_4)
+   0.68   12.79 v wire2266/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.81   13.60 v fanout2264/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.77   14.37 v fanout2262/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.73   15.09 v fanout2260/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.55   15.65 v load_slew2261/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.70   16.35 v _21597_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.65   17.00 v _21598_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.00   17.00 v _39429_/D (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+          17.00   data arrival time
+
+  31.25   31.25   max_delay
+  -0.37   30.88   library setup time
+          30.88   data required time
+---------------------------------------------------------
+          30.88   data required time
+         -17.00   data arrival time
+---------------------------------------------------------
+          13.88   slack (MET)
+
+
+Startpoint: _41625_ (rising edge-triggered flip-flop clocked by mclk)
+Endpoint: _39201_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: path delay
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00 ^ _41625_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.07    1.07 v _41625_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   1.58    2.65 v _36754_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)
+   1.16    3.81 ^ _36757_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi22_1)
+   0.83    4.64 v _36758_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_2)
+   1.21    5.85 v _36763_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.58    6.43 ^ _36764_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi21_4)
+   0.84    7.27 ^ load_slew2797/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.76    8.04 ^ fanout2795/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.70    8.74 ^ load_slew2796/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   1.00    9.74 v _36765_/ZN (gf180mcu_fd_sc_mcu7t5v0__clkinv_1)
+   1.03   10.77 v fanout2592/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.97   11.74 ^ _36768_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_4)
+   0.37   12.11 v _38393_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai31_4)
+   0.68   12.79 v wire2266/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.81   13.60 v fanout2264/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.77   14.37 v fanout2262/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.73   15.09 v fanout2260/Z (gf180mcu_fd_sc_mcu7t5v0__buf_1)
+   0.55   15.65 v load_slew2261/Z (gf180mcu_fd_sc_mcu7t5v0__buf_2)
+   0.69   16.33 v _20862_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.65   16.99 v _20863_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)
+   0.00   16.99 v _39201_/D (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+          16.99   data arrival time
+
+  31.25   31.25   max_delay
+  -0.37   30.88   library setup time
+          30.88   data required time
+---------------------------------------------------------
+          30.88   data required time
+         -16.99   data arrival time
+---------------------------------------------------------
+          13.90   slack (MET)
+
+

@@ -1,0 +1,120 @@
+Startpoint: _41320_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_core_u_icache_mem_lane2
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   5.79    5.79   clock network delay (propagated)
+   0.00    5.79 ^ _41320_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   0.99    6.78 v _41320_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   0.29    7.06 ^ _37164_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_1)
+   0.50    7.56 v _37166_/ZN (gf180mcu_fd_sc_mcu7t5v0__nand2_2)
+   0.00    7.56 v u_core_u_icache_mem_lane2/D[5] (gf180mcu_fd_ip_sram__sram512x8m8wm1)
+           7.56   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   6.44    6.44   clock network delay (propagated)
+   0.25    6.69   clock uncertainty
+  -0.22    6.47   clock reconvergence pessimism
+           6.47 ^ u_core_u_icache_mem_lane2/CLK (gf180mcu_fd_ip_sram__sram512x8m8wm1)
+   0.82    7.29   library hold time
+           7.29   data required time
+---------------------------------------------------------
+           7.29   data required time
+          -7.56   data arrival time
+---------------------------------------------------------
+           0.27   slack (MET)
+
+
+Startpoint: _40586_ (rising edge-triggered flip-flop clocked by mclk)
+Endpoint: _40487_ (rising edge-triggered flip-flop clocked by mclk)
+Path Group: mclk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock mclk (rise edge)
+   5.80    5.80   clock network delay (propagated)
+   0.00    5.80 ^ _40586_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   0.98    6.78 v _40586_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_1)
+   0.39    7.16 ^ _26547_/ZN (gf180mcu_fd_sc_mcu7t5v0__aoi22_1)
+   0.21    7.37 v _26549_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai21_1)
+   0.00    7.37 v _40487_/D (gf180mcu_fd_sc_mcu7t5v0__dffq_4)
+           7.37   data arrival time
+
+   0.00    0.00   clock mclk (rise edge)
+   6.92    6.92   clock network delay (propagated)
+   0.25    7.17   clock uncertainty
+  -0.43    6.74   clock reconvergence pessimism
+           6.74 ^ _40487_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_4)
+   0.13    6.87   library hold time
+           6.87   data required time
+---------------------------------------------------------
+           6.87   data required time
+          -7.37   data arrival time
+---------------------------------------------------------
+           0.51   slack (MET)
+
+
+Startpoint: _41210_ (falling edge-triggered flip-flop clocked by mclk)
+Endpoint: sdram_ba[0] (output port clocked by sdram_clk)
+Path Group: sdram_clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+  15.62   15.62   clock mclk (fall edge)
+   6.14   21.76   clock network delay (propagated)
+   0.00   21.76 v _41210_/CLKN (gf180mcu_fd_sc_mcu7t5v0__dffnq_2)
+   1.39   23.16 v _41210_/Q (gf180mcu_fd_sc_mcu7t5v0__dffnq_2)
+   0.47   23.63 v wire5440/Z (gf180mcu_fd_sc_mcu7t5v0__buf_3)
+   2.91   26.54 v p_sdram_ba0_p/PAD (gf180mcu_fd_io__bi_24t)
+   0.00   26.54 v sdram_ba[0] (out)
+          26.54   data arrival time
+
+   0.00    0.00   clock sdram_clk (rise edge)
+   6.39    6.39   clock network delay (propagated)
+   0.25    6.64   clock uncertainty
+  -0.23    6.41   clock reconvergence pessimism
+   0.80    7.21   output external delay
+           7.21   data required time
+---------------------------------------------------------
+           7.21   data required time
+         -26.54   data arrival time
+---------------------------------------------------------
+          19.33   slack (MET)
+
+
+Startpoint: _41276_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: spi_mosi (output port clocked by spi_clk)
+Path Group: spi_clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   5.75    5.75   clock network delay (propagated)
+   0.00    5.75 ^ _41276_/CLK (gf180mcu_fd_sc_mcu7t5v0__dffq_4)
+   1.26    7.01 ^ _41276_/Q (gf180mcu_fd_sc_mcu7t5v0__dffq_4)
+   0.58    7.58 ^ wire5068/Z (gf180mcu_fd_sc_mcu7t5v0__clkbuf_8)
+   0.43    8.01 ^ _37283_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_2)
+   0.48    8.49 ^ wire4671/Z (gf180mcu_fd_sc_mcu7t5v0__buf_3)
+   2.87   11.36 ^ p_spi_mosi_p/PAD (gf180mcu_fd_io__bi_24t)
+   0.00   11.36 ^ spi_mosi (out)
+          11.36   data arrival time
+
+ -62.50  -62.50   clock spi_clk (rise edge)
+  13.30  -49.20   clock network delay (propagated)
+  -0.52  -49.72   clock reconvergence pessimism
+   2.50  -47.22   output external delay
+         -47.22   data required time
+---------------------------------------------------------
+         -47.22   data required time
+         -11.36   data arrival time
+---------------------------------------------------------
+          58.58   slack (MET)
+
+

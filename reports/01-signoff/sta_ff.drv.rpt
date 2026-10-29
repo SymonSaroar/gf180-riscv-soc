@@ -1,0 +1,11 @@
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+fanout5515/Z                             10     11        (VIOLATED)
+p_clk_p/Y                                 1      2        (VIOLATED)
+p_mclk_p/Y                                1      2        (VIOLATED)
+p_rst_n_p/Y                               1      2        (VIOLATED)
+p_sdram_dq9_p/Y                           1      2        (VIOLATED)
+p_spi_miso_p/Y                            1      2        (VIOLATED)
+

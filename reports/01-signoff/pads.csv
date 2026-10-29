@@ -1,0 +1,75 @@
+pad,net,type,side,x_um,y_um,opening_w_um,opening_h_um,cell
+1,clk,input,south,526.000,58.000,60.000,60.000,gf180mcu_fd_io__in_s
+2,rst_n,input,south,706.000,58.000,60.000,60.000,gf180mcu_fd_io__in_c
+3,spi_cs_n,output,south,886.000,58.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+4,spi_sclk,output,south,1066.000,58.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+5,spi_mosi,output,south,1246.000,58.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+6,spi_miso,input,south,1426.000,58.000,60.000,60.000,gf180mcu_fd_io__in_c
+7,uart_tx,output,south,1606.000,58.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+8,uart_rx,input,south,1786.000,58.000,60.000,60.000,gf180mcu_fd_io__in_c
+9,DVSS,ground,south,1966.000,58.000,60.000,60.000,gf180mcu_fd_io__dvss
+10,gpio[0],inout,south,2146.000,58.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+11,gpio[1],inout,south,2326.000,58.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+12,gpio[2],inout,south,2506.000,58.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+13,gpio[3],inout,south,2686.000,58.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+14,gpio[4],inout,south,2866.000,58.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+15,gpio[5],inout,south,3046.000,58.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+16,gpio[6],inout,south,3226.000,58.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+17,gpio[7],inout,south,3406.000,58.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+18,DVDD,3.3 V supply,east,3874.000,556.500,60.000,60.000,gf180mcu_fd_io__dvdd
+19,DVSS,ground,east,3874.000,767.500,60.000,60.000,gf180mcu_fd_io__dvss
+20,sdram_dq[0],inout,east,3874.000,978.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+21,sdram_dq[1],inout,east,3874.000,1189.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+22,sdram_dq[2],inout,east,3874.000,1400.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+23,sdram_dq[3],inout,east,3874.000,1611.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+24,sdram_dq[4],inout,east,3874.000,1822.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+25,sdram_dq[5],inout,east,3874.000,2033.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+26,DVDD,3.3 V supply,east,3874.000,2244.500,60.000,60.000,gf180mcu_fd_io__dvdd
+27,DVSS,ground,east,3874.000,2455.500,60.000,60.000,gf180mcu_fd_io__dvss
+28,sdram_dq[6],inout,east,3874.000,2666.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+29,sdram_dq[7],inout,east,3874.000,2877.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+30,sdram_dqm[0],output,east,3874.000,3088.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+31,sdram_we_n,output,east,3874.000,3299.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+32,sdram_cas_n,output,east,3874.000,3510.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+33,sdram_ras_n,output,east,3874.000,3721.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+34,DVSS,ground,east,3874.000,3932.500,60.000,60.000,gf180mcu_fd_io__dvss
+35,DVDD,3.3 V supply,east,3874.000,4143.500,60.000,60.000,gf180mcu_fd_io__dvdd
+36,DVSS,ground,east,3874.000,4354.500,60.000,60.000,gf180mcu_fd_io__dvss
+37,DVDD,3.3 V supply,east,3874.000,4565.500,60.000,60.000,gf180mcu_fd_io__dvdd
+38,sdram_cs_n,output,north,3406.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+39,sdram_ba[0],output,north,3226.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+40,sdram_ba[1],output,north,3046.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+41,sdram_a[10],output,north,2866.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+42,sdram_a[0],output,north,2686.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+43,sdram_a[1],output,north,2506.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+44,sdram_a[2],output,north,2326.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+45,sdram_a[3],output,north,2146.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+46,DVSS,ground,north,1966.000,5064.000,60.000,60.000,gf180mcu_fd_io__dvss
+47,sdram_a[4],output,north,1786.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+48,sdram_a[5],output,north,1606.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+49,sdram_a[6],output,north,1426.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+50,sdram_a[7],output,north,1246.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+51,sdram_a[8],output,north,1066.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+52,sdram_a[9],output,north,886.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+53,sdram_a[11],output,north,706.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+54,sdram_a[12],output,north,526.000,5064.000,60.000,60.000,gf180mcu_fd_io__bi_24t
+55,sdram_cke,output,west,58.000,4565.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+56,sdram_clk,output,west,58.000,4354.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+57,DVSS,ground,west,58.000,4143.500,60.000,60.000,gf180mcu_fd_io__dvss
+58,DVDD,3.3 V supply,west,58.000,3932.500,60.000,60.000,gf180mcu_fd_io__dvdd
+59,mclk,input,west,58.000,3721.500,60.000,60.000,gf180mcu_fd_io__in_s
+60,sdram_dqm[1],output,west,58.000,3510.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+61,sdram_dq[8],inout,west,58.000,3299.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+62,sdram_dq[9],inout,west,58.000,3088.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+63,DVSS,ground,west,58.000,2877.500,60.000,60.000,gf180mcu_fd_io__dvss
+64,DVDD,3.3 V supply,west,58.000,2666.500,60.000,60.000,gf180mcu_fd_io__dvdd
+65,sdram_dq[10],inout,west,58.000,2455.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+66,sdram_dq[11],inout,west,58.000,2244.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+67,sdram_dq[12],inout,west,58.000,2033.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+68,sdram_dq[13],inout,west,58.000,1822.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+69,sdram_dq[14],inout,west,58.000,1611.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+70,sdram_dq[15],inout,west,58.000,1400.500,60.000,60.000,gf180mcu_fd_io__bi_24t
+71,DVSS,ground,west,58.000,1189.500,60.000,60.000,gf180mcu_fd_io__dvss
+72,DVDD,3.3 V supply,west,58.000,978.500,60.000,60.000,gf180mcu_fd_io__dvdd
+73,DVSS,ground,west,58.000,767.500,60.000,60.000,gf180mcu_fd_io__dvss
+74,DVDD,3.3 V supply,west,58.000,556.500,60.000,60.000,gf180mcu_fd_io__dvdd

@@ -1,0 +1,22 @@
+Clock clk
+   6.65 source latency _40796_/CLK ^
+  -5.64 target latency _40051_/CLK ^
+   0.25 clock uncertainty
+  -0.32 CRPR
+--------------
+   0.95 setup skew
+
+Clock mclk
+   6.93 source latency _40538_/CLK ^
+  -5.27 target latency _40505_/CLK ^
+   0.25 clock uncertainty
+  -0.32 CRPR
+--------------
+   1.59 setup skew
+
+Clock sdram_clk
+No launch/capture paths found.
+
+Clock spi_clk
+No launch/capture paths found.
+

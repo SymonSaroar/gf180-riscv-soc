@@ -1,0 +1,6 @@
+Metal2 worst   0.377 mA of    6.365 mA (  5.9%) at (1997.39, 375.50)
+Metal3 worst   1.220 mA of   16.750 mA (  7.3%) at (1998.32, 406.44)
+Metal4 worst   0.632 mA of    3.350 mA ( 18.9%) at (1964.72, 913.36)
+Metal5 worst   3.175 mA of    7.500 mA ( 42.3%) at (415.90, 984.61)
+Metal1 Via1 Via2 Via3 Via4: every segment within one minimum-width wire or one cut
+segments over the limit: 0
