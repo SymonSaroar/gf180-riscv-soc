@@ -1,6 +1,7 @@
 #define REG(a) (*(volatile unsigned *)(a))
 #define UART  0x10000000
 #define GPIO  0x10001000
+#define ACC   0x20000000
 #define SPI   0x10002000
 #define TIMER 0x10003000
 #define INTC  0x10004000
@@ -108,6 +109,12 @@ int main(void) {
 
   if (sdram_test()) { puts("sdram fail\n"); done(0); }
   puts("sdram ok\n");
+
+  // accelerator ID, and its idle sensor pins on GPIO 0, 1, 3, 4 through the alternate functions
+  REG(GPIO + 12) = 0x1b;
+  if (REG(ACC) != 0x4d485331 || (REG(GPIO + 4) & 0x1b) != 0x08) { puts("acc fail\n"); done(0); }
+  REG(GPIO + 12) = 0;
+  puts("acc ok\n");
 
   for (int i = 0; i < 64; i++) {
     ma[i / 8][i % 8] = (short)(pat(i) & 0x7fff) - 0x4000;

@@ -75,9 +75,9 @@ module soc_top (
   // ---------------- interconnect ----------------
   wire [31:0] s_awaddr, s_wdata, s_araddr;
   wire  [3:0] s_wstrb;
-  wire  [2:0] s_awvalid, s_awready, s_wvalid, s_wready, s_bvalid, s_bready;
-  wire  [2:0] s_arvalid, s_arready, s_rvalid, s_rready;
-  wire [31:0] s0_rdata, s1_rdata, s2_rdata;
+  wire  [3:0] s_awvalid, s_awready, s_wvalid, s_wready, s_bvalid, s_bready;
+  wire  [3:0] s_arvalid, s_arready, s_rvalid, s_rready;
+  wire [31:0] s0_rdata, s1_rdata, s2_rdata, s3_rdata;
 
   axil_ic u_ic (
     .clk(clk), .rst(rst),
@@ -90,7 +90,7 @@ module soc_top (
     .s_wdata(s_wdata), .s_wstrb(s_wstrb), .s_wvalid(s_wvalid), .s_wready(s_wready),
     .s_bvalid(s_bvalid), .s_bready(s_bready),
     .s_araddr(s_araddr), .s_arvalid(s_arvalid), .s_arready(s_arready),
-    .s_rdata({s2_rdata, s1_rdata, s0_rdata}), .s_rvalid(s_rvalid), .s_rready(s_rready)
+    .s_rdata({s3_rdata, s2_rdata, s1_rdata, s0_rdata}), .s_rvalid(s_rvalid), .s_rready(s_rready)
   );
 
   sram_axil u_sram (
@@ -140,7 +140,8 @@ module soc_top (
     .prdata({rd_intc, rd_timer, rd_spi, rd_gpio, rd_uart})
   );
 
-  wire irq_uart, irq_spi;
+  wire irq_uart, irq_spi, irq_acc;
+  wire [7:0] alt_out;
   wire s_cs_n, s_sclk, s_mosi;
 
   uart u_uart (
@@ -152,7 +153,8 @@ module soc_top (
   gpio u_gpio (
     .clk(clk), .rst(rst), .psel(psel[1]), .penable(penable), .pwrite(pwrite),
     .paddr(paddr[3:2]), .pwdata(pwdata), .prdata(rd_gpio),
-    .gpio_in(gpio_in), .gpio_out(gpio_out), .gpio_oe(gpio_oe)
+    .gpio_in(gpio_in), .gpio_out(gpio_out), .gpio_oe(gpio_oe),
+    .alt_out(alt_out), .alt_oe(8'b0001_1011)
   );
 
   spi u_spi (
@@ -166,10 +168,26 @@ module soc_top (
     .paddr(paddr[3:2]), .pwdata(pwdata), .prdata(rd_timer), .irq(irq_timer)
   );
 
-  intc u_intc (
+  intc #(.N(3)) u_intc (
     .clk(clk), .rst(rst), .psel(psel[4]), .penable(penable), .pwrite(pwrite),
     .paddr(paddr[3:2]), .pwdata(pwdata), .prdata(rd_intc),
-    .src({irq_spi, irq_uart}), .irq(irq_ext)
+    .src({irq_acc, irq_spi, irq_uart}), .irq(irq_ext)
+  );
+
+  // sensor pins on GPIO alternate functions: 0 SCLK, 1 MOSI, 2 MISO, 3 CS_N, 4 PDM clock, 5 PDM data, 6 sensor INT
+  wire a_sclk, a_mosi, a_cs_n, a_pdm_clk;
+  assign alt_out = {3'b0, a_pdm_clk, a_cs_n, 1'b0, a_mosi, a_sclk};
+
+  mhs_accel u_acc (
+    .clk(clk), .rst(rst),
+    .awaddr(s_awaddr[15:0]), .awvalid(s_awvalid[3]), .awready(s_awready[3]),
+    .wdata(s_wdata), .wstrb(s_wstrb), .wvalid(s_wvalid[3]), .wready(s_wready[3]),
+    .bvalid(s_bvalid[3]), .bready(s_bready[3]),
+    .araddr(s_araddr[15:0]), .arvalid(s_arvalid[3]), .arready(s_arready[3]),
+    .rdata(s3_rdata), .rvalid(s_rvalid[3]), .rready(s_rready[3]),
+    .irq(irq_acc),
+    .spi_sclk(a_sclk), .spi_mosi(a_mosi), .spi_miso(gpio_in[2]), .spi_cs_n(a_cs_n),
+    .pdm_clk(a_pdm_clk), .pdm_dat(gpio_in[5]), .sensor_int(gpio_in[6])
   );
 
   // flash pins belong to the boot loader until boot is done
