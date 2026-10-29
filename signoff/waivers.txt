@@ -1,4 +1,3 @@
 # check     pattern          evidence
-max_slew    *u_sram.mem/*    OpenRAM characterization ends at 40 ps; every setup and hold table in the SRAM liberty is flat across slew
-max_slew    *u_icache.mem/*  OpenRAM characterization ends at 40 ps; every setup and hold table in the SRAM liberty is flat across slew
-max_cap     *u_sram.mem/dout1[[]16[]] OpenRAM characterization ends at 27.6 fF; the 13 um connection to its buffer is routed about 460 um around the crowded pin row, and paths through the pin keep 3.81 ns of setup slack at tt and 7.70 ns at ss
+max_slew    p_*_p/PAD        fd_io PAD max_transition 1 ns is the top of its input-slew index; output tables run to 50 pF (PAD max_capacitance 50 pF) and the board load is 5 pF
+max_fanout  p_*_p/Y          fd_io library default_max_fanout 1 on every pad output; Y max_capacitance 0.5 pF is not exceeded

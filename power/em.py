@@ -4,13 +4,14 @@ import csv, os, re
 import pya
 
 out, rep = os.environ["OUT"], os.environ["REP"]
-tlef = open(os.environ["PDK_ROOT"] + "/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef").read()
+scl = os.environ["SCL"]
+tlef = open(f"{os.environ['PDK_ROOT']}/{os.environ['PDK']}/libs.ref/{scl}/techlef/{scl}__nom.tlef").read()
 block = {n: b for n, b in re.findall(r"^LAYER (\w+)\n(.*?)^END \1", tlef, re.S | re.M)}
-limit = {n: float(re.search(r"DCCURRENTDENSITY AVERAGE ([\d.]+)", b)[1]) for n, b in block.items() if "DCCURRENT" in b}
-minw = {n: float(re.search(r"^\s*WIDTH ([\d.]+)", b, re.M)[1]) for n, b in block.items() if n.startswith("met")}
-metal = {"met1": (68, 20), "met2": (69, 20), "met3": (70, 20), "met4": (71, 20), "met5": (72, 20)}
-via = {("met1", "met2"): ("via", (68, 44)), ("met2", "met3"): ("via2", (69, 44)),
-       ("met3", "met4"): ("via3", (70, 44)), ("met4", "met5"): ("via4", (71, 44))}
+limit = {n: float(re.search(r"DCCURRENTDENSITY\s+AVERAGE\s+([\d.]+)", b)[1]) for n, b in block.items() if "DCCURRENT" in b}
+minw = {n: float(re.search(r"^\s*WIDTH\s+([\d.]+)", b, re.M)[1]) for n, b in block.items() if n.startswith("Metal")}
+metal = {"Metal1": (34, 0), "Metal2": (36, 0), "Metal3": (42, 0), "Metal4": (46, 0), "Metal5": (81, 0)}
+via = {("Metal1", "Metal2"): ("Via1", (35, 0)), ("Metal2", "Metal3"): ("Via2", (38, 0)),
+       ("Metal3", "Metal4"): ("Via3", (40, 0)), ("Metal4", "Metal5"): ("Via4", (41, 0))}
 
 ly = pya.Layout()
 ly.read(out + "/chip_top.gds")
@@ -41,7 +42,7 @@ def cuts(pair, x, y):
 
 
 worst, over = {}, []
-for net in ("VPWR", "VGND"):
+for net in ("DVDD", "DVSS"):
     for r in csv.DictReader(open(f"{out}/em_{net}.csv")):
         a, b = r["Node0 Layer"], r["Node1 Layer"]
         x0, y0, x1, y1 = (float(r[f"Node{k} {c} location"]) for k in "01" for c in "XY")

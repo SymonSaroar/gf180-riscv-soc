@@ -18,9 +18,9 @@ foreach layer {Metal1 Metal2 Metal3 Metal4 Metal5} {
   make_tracks $layer -x_offset $xo -x_pitch $xp -y_offset $yo -y_pitch $yp
 }
 
-# one supply: fd_io joins VDD to DVDD and VSS to DVSS
-add_global_connection -net DVDD -pin_pattern {^(VDD|DVDD)$} -power
-add_global_connection -net DVSS -pin_pattern {^(VSS|DVSS)$} -ground
+# one supply: fd_io joins VDD to DVDD and VSS to DVSS; the cells' wells go with their supplies
+add_global_connection -net DVDD -pin_pattern {^(VDD|DVDD|VNW)$} -power
+add_global_connection -net DVSS -pin_pattern {^(VSS|DVSS|VPW)$} -ground
 source floorplan/padring.tcl
 global_connect
 
@@ -40,7 +40,7 @@ set x0 [expr {($cx0 + $cx1 - 4 * $w - 3 * $macro_channel) / 2.0}]
 set y0 [expr {$cy0 + $macro_channel}]
 foreach i [[ord::get_db_block] getInsts] {
   if {[[$i getMaster] getName] ne $sram} continue
-  regexp {u_(sram|icache)\.mem\.lane\\?\[(\d)\\?\]} [$i getName] -> mem lane
+  regexp {u_(sram|icache)_mem_lane(\d)} [$i getName] -> mem lane
   set x [expr {$x0 + $lane * ($w + $macro_channel)}]
   if {$mem eq "icache"} {
     place_macro -macro_name [$i getName] -orientation MX -location [list $x $y0]

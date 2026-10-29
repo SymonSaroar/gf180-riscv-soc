@@ -1,6 +1,6 @@
 # Pad ring at the wafer.space 1x1 bond pad positions: fd_io pads spread evenly between the corners on each side,
 # spacing rounded down to 1 um, fillers in the gaps (the placement of LibreLane's default pad configuration).
-# Signal pads are netlist instances p_<name>.p; DVDD and DVSS pads are created here.
+# Signal pads are netlist instances p_<name>_p; DVDD and DVSS pads are created here.
 set row(south) {clk rst_n spi_cs_n spi_sclk spi_mosi spi_miso uart_tx uart_rx DVSS
                 gpio0 gpio1 gpio2 gpio3 gpio4 gpio5 gpio6 gpio7}
 set row(east)  {DVDD DVSS sdram_dq0 sdram_dq1 sdram_dq2 sdram_dq3 sdram_dq4 sdram_dq5 DVDD DVSS sdram_dq6 sdram_dq7
@@ -26,7 +26,7 @@ foreach side {south east north west} len [list $die_w $die_h $die_w $die_h] {
       incr n($p)
       set master [[ord::get_db] findMaster gf180mcu_fd_io__[string tolower $p]]
     } else {
-      set name p_$p.p
+      set name p_${p}_p
       set master [[$block findInst $name] getMaster]
     }
     lappend names [list $name [$master getName]]
@@ -49,7 +49,7 @@ foreach side {NORTH SOUTH WEST EAST} {
 connect_by_abutment
 foreach side {south east north west} {
   foreach p $row($side) {
-    if {$p ni {DVDD DVSS}} { place_io_terminals p_$p.p/PAD }
+    if {$p ni {DVDD DVSS}} { place_io_terminals p_${p}_p/PAD }
   }
 }
 remove_io_rows

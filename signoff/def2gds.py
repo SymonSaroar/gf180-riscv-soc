@@ -54,4 +54,4 @@ final.dbu = 0.001
 final.create_cell("chip_top").copy_tree(top)
 o = pya.SaveLayoutOptions()
 o.write_context_info = False
-final.write(out + "/chip_top.gds", o)
+final.write(out + "/chip_top.nofill.gds", o)

@@ -15,12 +15,13 @@ set die_h    5122
 set core     {442 442 3490 4680}
 set macro_channel 40
 
-# wire RC per layer from the PDK (OpenROAD gf180 fit), kohm/um and pF/um; max and min extraction relative to nominal
+# wire RC per layer from the PDK (OpenROAD gf180 fit), kohm/um and pF/um; resistance and capacitance of the max and min
+# OpenRCX extractions relative to nominal, summed over the routed nets
 array set layer_rc {
   Metal2 {2.25636e-4 1.35357e-4} Metal3 {2.25636e-4 1.46141e-4}
   Metal4 {2.25636e-4 1.50688e-4} Metal5 {5.85545e-5 1.55595e-4}
 }
-array set rc_scale {tt 1.0 ss 1.0 ssc 1.0 ff 1.0 ffh 1.0}
+array set rc_scale {tt {1.0 1.0} ss {1.282 1.141} ssc {1.282 1.141} ff {0.853 0.883} ffh {0.853 0.883}}
 
 # corners: cells and SRAM, pads (the pad library has no cold slow corner)
 array set pvt     {tt tt_025C_3v30 ss ss_125C_3v00 ssc ss_n40C_3v00 ff ff_n40C_3v60 ffh ff_125C_3v60}
@@ -50,9 +51,10 @@ proc read_libs {{corner tt} {pad_sites 0}} {
 }
 
 proc set_rc {corner} {
+  lassign $::rc_scale($corner) rs cs
   foreach {name rc} [array get ::layer_rc] {
     lassign $rc r c
-    set_layer_rc -layer $name -resistance $r -capacitance [expr {$c * $::rc_scale($corner)}]
+    set_layer_rc -layer $name -resistance [expr {$r * $rs}] -capacitance [expr {$c * $cs}]
   }
   set_wire_rc -signal -layers {Metal2 Metal3 Metal4}
   set_wire_rc -clock -layers {Metal2 Metal3 Metal4}
@@ -71,7 +73,14 @@ proc load {stage {corner tt}} {
     lappend dont_use {*}[split [string trim [read $h]]]
     close $h
   }
-  set_dont_use $dont_use
+  # delay cells only for hold
+  set_dont_use [concat $dont_use *__dly*]
+}
+
+proc repair_hold {margin} {
+  unset_dont_use *__dly*
+  repair_timing -hold -hold_margin $margin
+  set_dont_use *__dly*
 }
 
 proc report_stage {stage} {

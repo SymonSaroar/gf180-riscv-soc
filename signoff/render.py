@@ -3,8 +3,8 @@ import os
 import pya
 
 out = os.environ["OUT"]
-layers = [("li1", "67/20", 0x9e9e9e), ("met1", "68/20", 0x2f6fdf), ("met2", "69/20", 0xd23fd2),
-          ("met3", "70/20", 0x1fb5a8), ("met4", "71/20", 0xd6a51c), ("met5", "72/20", 0xe0582a)]
+layers = [("Poly2", "30/0", 0x9e9e9e), ("Metal1", "34/0", 0x2f6fdf), ("Metal2", "36/0", 0xd23fd2),
+          ("Metal3", "42/0", 0x1fb5a8), ("Metal4", "46/0", 0xd6a51c), ("Metal5", "81/0", 0xe0582a)]
 
 view = pya.LayoutView()
 view.load_layout(out + "/chip_top.gds", False)
@@ -18,9 +18,9 @@ for name, src, color in layers:
     view.insert_layer(view.end_layers(), lp)
 view.max_hier()
 view.set_config("background-color", "#101418")
-# the drawn layers only; the seal ring's scribe marker reaches past the die
+# the drawn layers only
 ly = view.cellview(0).layout()
 box = pya.DBox()
 for name, src, color in layers:
     box += ly.top_cell().dbbox_per_layer(ly.layer(*map(int, src.split("/"))))
-view.save_image_with_options(os.environ["REP"] + "/layout.png", 1400, 1400, 0, 0, 0, box.enlarged(20, 20), False)
+view.save_image_with_options(os.environ["REP"] + "/layout.png", 1080, 1400, 0, 0, 0, box.enlarged(20, 20), False)

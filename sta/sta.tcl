@@ -1,34 +1,21 @@
-# Signoff STA in OpenSTA on the routed netlist with OpenRCX parasitics, one corner per run:
-# tt (tt_025C_1v80, nominal RC), ss (ss_100C_1v60, max RC, 50 MHz), ff (ff_n40C_1v95, min RC).
-set pdk $::env(PDK_ROOT)/sky130A
+# Signoff STA in OpenSTA on the routed netlist with OpenRCX parasitics, one corner per run: tt (nominal RC),
+# ss and ssc (125 C and -40 C, max RC, 20 MHz), ff and ffh (-40 C and 125 C, min RC).
+set pdk $::env(PDK_ROOT)/$::env(PDK)
+set scl $::env(SCL)
 set out $::env(OUT)
 set rep $::env(REP)
 set corner $::env(CORNER)
-array set cells {tt tt_025C_1v80 ss ss_100C_1v60 ff ff_n40C_1v95}
-array set rc    {tt nom ss max ff min}
+array set pvt     {tt tt_025C_3v30 ss ss_125C_3v00 ssc ss_n40C_3v00 ff ff_n40C_3v60 ffh ff_125C_3v60}
+array set pad_pvt {tt tt_025C_3v30 ss ss_125C_2v97 ssc ss_125C_2v97 ff ff_n40C_3v63 ffh ff_125C_3v63}
+array set rc      {tt nom ss max ssc max ff min ffh min}
 
-read_liberty $pdk/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__$cells($corner).lib
-if {$corner eq "tt"} {
-  read_liberty $pdk/libs.ref/sky130_sram_macros/lib/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib
-} else {
-  read_liberty $out/sram_$corner.lib
-}
-read_liberty $out/gpiov2_$corner.lib
+read_liberty $pdk/libs.ref/$scl/lib/${scl}__$pvt($corner).lib
+read_liberty $pdk/libs.ref/gf180mcu_fd_ip_sram/lib/gf180mcu_fd_ip_sram__sram512x8m8wm1__$pvt($corner).lib
+read_liberty $pdk/libs.ref/gf180mcu_fd_io/lib/gf180mcu_fd_io__$pad_pvt($corner).lib
 read_verilog $out/chip_top.final.v
 link_design chip_top
-# the slow corner is specified at clk 50 MHz and mclk 62.5 MHz, crossings bounded by 16 ns
-if {$corner eq "ss"} {
-  set f [open constraints/soc.sdc]
-  set sdc [string map {"-name clk  -period 10" "-name clk  -period 20" "-name mclk -period 10" "-name mclk -period 16"
-                       "set_max_delay 10" "set_max_delay 16"} [read $f]]
-  close $f
-  set f [open $out/soc_ss.sdc w]
-  puts -nonewline $f $sdc
-  close $f
-  read_sdc $out/soc_ss.sdc
-} else {
-  read_sdc constraints/soc.sdc
-}
+source constraints/corner.tcl
+read_corner_sdc $corner $out
 set_propagated_clock [all_clocks]
 read_spef $out/chip_top.$rc($corner).spef
 
@@ -39,11 +26,11 @@ report_check_types -max_slew -max_capacitance -max_fanout -violators > $rep/$tag
 if {$corner eq "tt"} {
   # pad cell power listed after the design total
   report_power > $rep/power.rpt
-  report_power -instances [get_cells -filter "ref_name == sky130_ef_io__gpiov2_pad_wrapped" *] >> $rep/power.rpt
+  report_power -instances [get_cells -filter "ref_name =~ gf180mcu_fd_io__*" *] >> $rep/power.rpt
   report_checks -path_delay max -from [get_clocks clk] -to [get_clocks mclk] -group_path_count 5 > $rep/cdc.rpt
   report_checks -path_delay max -from [get_clocks mclk] -to [get_clocks clk] -group_path_count 5 >> $rep/cdc.rpt
-  write_sdf -digits 4 $out/chip_top.sdf
 }
+write_sdf -digits 4 $out/chip_top[expr {$corner eq "tt" ? "" : "_$corner"}].sdf
 
 set f [open $rep/$tag.summary w]
 foreach {k v} [list wns [sta::worst_slack_cmd max] tns [sta::total_negative_slack_cmd max] \

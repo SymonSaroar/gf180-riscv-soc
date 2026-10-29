@@ -65,16 +65,23 @@ cts:
 
 .PHONY: route
 route:
+	openroad -no_init -threads max -exit -log $(OUT)/grt.log routing/grt.tcl > /dev/null
+	for c in ff ffh ss ssc; do CORNER=$$c openroad -no_init -threads max -exit -log $(OUT)/grt_$$c.log routing/corner.tcl \
+	  > /dev/null || exit 1; done
 	openroad -no_init -threads max -exit -log $(OUT)/route.log routing/route.tcl > /dev/null
 	openroad -no_init -threads max -exit -log $(OUT)/finish.log routing/finish.tcl > /dev/null
 
-MAGIC := magic -dnull -noconsole -rcfile $(PDK_ROOT)/sky130A/libs.tech/magic/sky130A.magicrc
+MAGIC := magic -dnull -noconsole -rcfile $(PDK_ROOT)/$(PDK)/libs.tech/magic/$(PDK).magicrc
+KLT   := $(PDK_ROOT)/$(PDK)/libs.tech/klayout/tech
+# the wafer.space precheck's KLayout decks and options
+KDRC  := klayout -b -zz -r $(KLT)/drc/gf180mcu.drc -rd input=$(CURDIR)/$(OUT)/chip_top.gds -rd topcell=chip_top \
+         -rd variant=$(PDK) -rd workers=8 -rd threads=4
 
-.PHONY: rcx sta ir em gds pads render magic klayout_drc density lvs lec signoff
+.PHONY: rcx sta ir em gds pads render magic klayout_drc density antenna lvs lec signoff
 rcx:
 	openroad -no_init -exit -log $(OUT)/rcx.log extraction/rcx.tcl > /dev/null
 sta:
-	for c in tt ss ff; do CORNER=$$c sta -no_init -exit sta/sta.tcl > $(OUT)/sta_$$c.log || exit 1; done
+	for c in tt ss ssc ff ffh; do CORNER=$$c sta -no_init -exit sta/sta.tcl > $(OUT)/sta_$$c.log || exit 1; done
 ir:
 	openroad -no_init -threads max -exit -log $(OUT)/ir.log power/ir.tcl > /dev/null
 	grep -A6 'Supply voltage' $(OUT)/ir.log > $(REP)/ir.rpt
@@ -82,22 +89,22 @@ em:
 	klayout -b -r power/em.py > $(OUT)/em.log
 gds:
 	klayout -b -r signoff/def2gds.py > $(OUT)/gds.log
-	klayout -b -r signoff/fill.py >> $(OUT)/gds.log
+	klayout -b -zz -r $(KLT)/scripts/fill_all.rb -rd input=$(CURDIR)/$(OUT)/chip_top.nofill.gds \
+	  -rd output=$(CURDIR)/$(OUT)/chip_top.gds -rd Metal2_ignore_active=true >> $(OUT)/gds.log
 pads:
 	klayout -b -r signoff/pads.py > $(OUT)/pads.log
 render:
 	klayout -b -r signoff/render.py
 magic:
-	ulimit -n 1024 && $(MAGIC) signoff/magic.tcl > $(OUT)/magic.log
+	ulimit -n 1024 && $(MAGIC) signoff/magic_drc.tcl > $(OUT)/magic_drc.log
 klayout_drc:
-	klayout -b -r $(PDK_ROOT)/sky130A/libs.tech/klayout/drc/sky130A_mr.drc \
-	  -rd input=$(CURDIR)/$(OUT)/chip_top.gds -rd top_cell=chip_top -rd report=$(CURDIR)/$(REP)/drc_klayout.xml \
-	  -rd feol=true -rd beol=true -rd offgrid=true -rd seal=true > $(OUT)/drc_klayout.log
+	$(KDRC) -rd decks=all,-antenna,-density,-cup -rd report=$(CURDIR)/$(REP)/drc_klayout.lyrdb > $(OUT)/drc_klayout.log
 density:
-	klayout -b -r $(PDK_ROOT)/sky130A/libs.tech/klayout/drc/met_min_ca_density.lydrc \
-	  -rd input=$(CURDIR)/$(OUT)/chip_top.gds -rd top_cell=chip_top -rd report=$(CURDIR)/$(REP)/density.xml > $(OUT)/density.log
-	grep "density is" $(OUT)/density.log > $(REP)/density.rpt
-lvs: magic
+	$(KDRC) -rd decks=density -rd report=$(CURDIR)/$(REP)/density.lyrdb > $(OUT)/density.log
+antenna:
+	$(KDRC) -rd decks=antenna -rd report=$(CURDIR)/$(REP)/antenna_klayout.lyrdb > $(OUT)/antenna_klayout.log
+lvs:
+	ulimit -n 1024 && $(MAGIC) signoff/extract.tcl > $(OUT)/extract.log
 	netgen -batch source signoff/lvs.tcl > $(OUT)/lvs.log
 	{ sed -n "$$(grep -n 'Subcircuit summary' $(REP)/lvs.rpt | tail -1 | cut -d: -f1),\$$p" $(REP)/lvs.rpt | head -80; \
 	  grep -A1 '^Final result' $(REP)/lvs.rpt; } > $(REP)/lvs.summary
@@ -105,38 +112,34 @@ lec:
 	yosys -q -l $(OUT)/lec.log -c signoff/lec.tcl > /dev/null 2>&1
 	yosys-abc -c "read_aiger $(OUT)/lec.aig; print_stats; iprove" | sed 's/\x1b\[[0-9;]*m//g' > $(REP)/lec.rpt
 	grep -q UNSATISFIABLE $(REP)/lec.rpt
-signoff: rcx sta ir gds em pads render lvs klayout_drc density lec
+signoff: rcx sta ir gds em pads render magic klayout_drc density antenna lvs lec
 
 .PHONY: metrics all
 metrics:
 	python3 metrics.py $(RUN)
 all: synth floorplan place cts route signoff metrics
 
-SC_V := $(PDK_ROOT)/sky130A/libs.ref/sky130_fd_sc_hd/verilog
+SC_V := $(PDK_ROOT)/$(PDK)/libs.ref/$(SCL)/verilog
 .PRECIOUS: $(OUT)/primitives_%.v
-# simulation copies: every flop starts at 0 or at 1, and the gpiov2 wrapper without supply pins and with
-# per-instance pad delays
+# simulation copies of the cell primitives: every flop starts at 0 or at 1
 $(OUT)/primitives_%.v:
-	sed "s/^\( *\)reg Q;/&\n\1initial Q = 1'b$*;/" $(SC_V)/primitives.v > $@
-$(OUT)/sky130_ef_io_gls.v: tb/pad_gls.py
-	python3 tb/pad_gls.py $(IO_V)/sky130_ef_io.v $@
+	sed "s/^table$$/initial Q = 1'b$*;\ntable/" $(SC_V)/primitives.v > $@
 
 # the synthesized netlist with functional cell models, flops starting at 0 (gls0) and at 1 (gls1)
 .PHONY: gls gls0 gls1
 gls: gls0 gls1
-gls0 gls1: gls%: fw $(OUT)/primitives_%.v $(OUT)/sky130_ef_io_gls.v
-	iverilog -g2012 -s tb_soc -DGLS -DFUNCTIONAL -DUNIT_DELAY=#1 -o $(OUT)/tb_$@ \
+gls0 gls1: gls%: fw $(OUT)/primitives_%.v
+	iverilog -g2012 -s tb_soc -DGLS -DFUNCTIONAL -o $(OUT)/tb_$@ \
 	  tb/tb_soc.v tb/spi_flash.v $(SRAM_V) tb/sdram_model.v \
-	  $(OUT)/primitives_$*.v $(SC_V)/sky130_fd_sc_hd.v $(OUT)/chip_top.v \
-	  $(OUT)/sky130_ef_io_gls.v $(IO_V)/sky130_fd_io.v
+	  $(OUT)/primitives_$*.v $(SC_V)/$(SCL).v $(OUT)/chip_top.v $(IO_V)
 	vvp -n $(OUT)/tb_$@ +progress=$(OUT)/$@.time | sed 's/^/$@: /'
 
-# the routed netlist with the cell timing models and the tt delays from signoff STA, pads included
+# the routed netlist with the cell and pad timing models and the tt delays from signoff STA; the SRAMs read with
+# their largest clock-to-Q delay
 .PHONY: gls_sdf
-gls_sdf: fw $(OUT)/primitives_0.v $(OUT)/sky130_ef_io_gls.v
-	python3 sta/sdf_iverilog.py $(OUT)/chip_top.sdf $(OUT)/chip_top_iverilog.sdf $(OUT)/chip_top_pads.v
-	iverilog -g2012 -gspecify -ginterconnect -s tb_soc -s sdf_pads -DGLS -DSDF='"$(OUT)/chip_top_iverilog.sdf"' \
-	  -o $(OUT)/tb_gls_sdf tb/tb_soc.v tb/spi_flash.v $(SRAM_V) tb/sdram_model.v \
-	  $(OUT)/primitives_0.v $(SC_V)/sky130_fd_sc_hd.v $(OUT)/chip_top.final.v \
-	  $(OUT)/sky130_ef_io_gls.v $(IO_V)/sky130_fd_io.v $(OUT)/chip_top_pads.v
-	vvp -n $(OUT)/tb_gls_sdf +progress=$(OUT)/gls_sdf.time
+gls_sdf: fw $(OUT)/primitives_0.v
+	python3 sta/sdf_iverilog.py $(OUT)/chip_top.sdf $(OUT)/chip_top_iverilog.sdf $(SRAM_V) $(OUT)/sram_gls.v
+	iverilog -g2012 -gspecify -ginterconnect -s tb_soc -DGLS -DSDF='"$(OUT)/chip_top_iverilog.sdf"' \
+	  -o $(OUT)/tb_gls_sdf tb/tb_soc.v tb/spi_flash.v $(OUT)/sram_gls.v tb/sdram_model.v \
+	  $(OUT)/primitives_0.v $(SC_V)/$(SCL).v $(OUT)/chip_top.final.v $(IO_V)
+	vvp -n $(OUT)/tb_gls_sdf +progress=$(OUT)/gls_sdf.time $(SIMARGS)
