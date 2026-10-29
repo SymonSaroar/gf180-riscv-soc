@@ -138,8 +138,10 @@ gls0 gls1: gls%: fw $(OUT)/primitives_%.v
 # their largest clock-to-Q delay
 .PHONY: gls_sdf
 gls_sdf: fw $(OUT)/primitives_0.v
-	python3 sta/sdf_iverilog.py $(OUT)/chip_top.sdf $(OUT)/chip_top_iverilog.sdf $(SRAM_V) $(OUT)/sram_gls.v
+	python3 sta/sdf_iverilog.py $(OUT)/chip_top.sdf $(OUT)/chip_top_iverilog.sdf $(SRAM_V) $(OUT)/sram_gls.v \
+	  $(SC_V)/$(SCL).v $(OUT)/cells_gls.v
 	iverilog -g2012 -gspecify -ginterconnect -s tb_soc -DGLS -DSDF='"$(OUT)/chip_top_iverilog.sdf"' \
 	  -o $(OUT)/tb_gls_sdf tb/tb_soc.v tb/spi_flash.v $(OUT)/sram_gls.v tb/sdram_model.v \
-	  $(OUT)/primitives_0.v $(SC_V)/$(SCL).v $(OUT)/chip_top.final.v $(IO_V)
-	vvp -n $(OUT)/tb_gls_sdf +progress=$(OUT)/gls_sdf.time $(SIMARGS)
+	  $(OUT)/primitives_0.v $(OUT)/cells_gls.v $(OUT)/chip_top.final.v $(IO_V)
+	vvp -n -l $(OUT)/gls_sdf.log $(OUT)/tb_gls_sdf +progress=$(OUT)/gls_sdf.time $(SIMARGS)
+	! grep -q "SDF ERROR" $(OUT)/gls_sdf.log
