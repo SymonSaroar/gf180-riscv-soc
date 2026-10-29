@@ -1,60 +1,77 @@
 # Shared settings for the OpenROAD stages.
-set pdk      $::env(PDK_ROOT)/sky130A
-set sc       $pdk/libs.ref/sky130_fd_sc_hd
-set sm       $pdk/libs.ref/sky130_sram_macros
-set sram     sky130_sram_2kbyte_1rw1r_32x512_8
-set io       $pdk/libs.ref/sky130_fd_io
-set tech_lef $sc/techlef/sky130_fd_sc_hd__nom.tlef
+set pdk      $::env(PDK_ROOT)/$::env(PDK)
+set scl      $::env(SCL)
+set sc       $pdk/libs.ref/$scl
+set sm       $pdk/libs.ref/gf180mcu_fd_ip_sram
+set sram     gf180mcu_fd_ip_sram__sram512x8m8wm1
+set io       $pdk/libs.ref/gf180mcu_fd_io
+set tech_lef $sc/techlef/${scl}__nom.tlef
 set out      $::env(OUT)
 set rep      $::env(REP)
 
-# floorplan: 2.15 mm die, the pad ring 20 um in from the edge, the core inside the pad ring and the power ring
-set die      2150
-set io_off   20
-set core_off 285
+# floorplan: the wafer.space 1x1 slot; pads 26 um in from the die edge, the core inside the pads and the power ring
+set die_w    3932
+set die_h    5122
+set core     {442 442 3490 4680}
 set macro_channel 40
 
-# estimated wire capacitance relative to the tech LEF, calibrated to OpenRCX
-set place_cap_scale 2.40
-set grt_cap_scale   1.91
+# wire RC per layer from the PDK (OpenROAD gf180 fit), kohm/um and pF/um; max and min extraction relative to nominal
+array set layer_rc {
+  Metal2 {2.25636e-4 1.35357e-4} Metal3 {2.25636e-4 1.46141e-4}
+  Metal4 {2.25636e-4 1.50688e-4} Metal5 {5.85545e-5 1.55595e-4}
+}
+array set rc_scale {tt 1.0 ss 1.0 ssc 1.0 ff 1.0 ffh 1.0}
+
+# corners: cells and SRAM, pads (the pad library has no cold slow corner)
+array set pvt     {tt tt_025C_3v30 ss ss_125C_3v00 ssc ss_n40C_3v00 ff ff_n40C_3v60 ffh ff_125C_3v60}
+array set pad_pvt {tt tt_025C_3v30 ss ss_125C_2v97 ssc ss_125C_2v97 ff ff_n40C_3v63 ffh ff_125C_3v63}
+source constraints/corner.tcl
 
 # placement
 set place_density 0.5
-set gpl_pad 4
-set dpl_pad 2
+set gpl_pad 2
+set dpl_pad 1
 
-proc read_libs {} {
-  global sc sm sram io tech_lef
+# pad sites for the fd_io cells (the PDK's LEFs reference them without defining them), only before a floorplan exists
+proc read_libs {{corner tt} {pad_sites 0}} {
+  global sc scl sm sram io tech_lef pvt pad_pvt
   read_lef $tech_lef
-  read_lef $sc/lef/sky130_fd_sc_hd.lef
+  if {$pad_sites} {
+    make_fake_io_site -name GF_IO_Site -width 0.1 -height 355
+    make_fake_io_site -name GF_COR_Site -width 355 -height 355
+  }
+  read_lef $sc/lef/$scl.lef
   read_lef $sm/lef/$sram.lef
-  read_lef $io/lef/sky130_ef_io.lef
-  read_liberty $sc/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-  read_liberty $sm/lib/${sram}_TT_1p8V_25C.lib
-  read_liberty $::env(OUT)/gpiov2_tt.lib
+  foreach f [glob $io/lef/gf180mcu_fd_io__*.lef] { read_lef $f }
+  foreach f [glob ip/*/lef/*.lef] { read_lef $f }
+  read_liberty $sc/lib/${scl}__$pvt($corner).lib
+  read_liberty $sm/lib/${sram}__$pvt($corner).lib
+  read_liberty $io/lib/gf180mcu_fd_io__$pad_pvt($corner).lib
 }
 
-proc load {stage} {
-  global out pdk
-  read_libs
-  read_db $out/$stage.odb
-  read_sdc constraints/soc.sdc
-  set_placement_padding -global -left $::dpl_pad -right $::dpl_pad
-  set tech [[ord::get_db] getTech]
-  foreach name {met1 met2 met3 met4 met5} {
-    set l [$tech findLayer $name]
-    set w [ord::dbu_to_microns [$l getWidth]]
-    set r [expr {[$l getResistance] / $w / 1000.0}]
-    set c [expr {[$l getCapacitance] * $w + 2 * [$l getEdgeCapacitance]}]
-    set_layer_rc -layer $name -resistance $r -capacitance [expr {$c * $::grt_cap_scale}]
-    if {$name eq "met2"} {
-      set_wire_rc -signal -resistance $r -capacitance [expr {$c * $::place_cap_scale}]
-    }
+proc set_rc {corner} {
+  foreach {name rc} [array get ::layer_rc] {
+    lassign $rc r c
+    set_layer_rc -layer $name -resistance $r -capacitance [expr {$c * $::rc_scale($corner)}]
   }
-  set_wire_rc -clock -layer met5
-  set f [open $pdk/libs.tech/openlane/sky130_fd_sc_hd/no_synth.cells]
-  set_dont_use [concat [split [string trim [read $f]]] *lpflow* *probe*]
-  close $f
+  set_wire_rc -signal -layers {Metal2 Metal3 Metal4}
+  set_wire_rc -clock -layers {Metal2 Metal3 Metal4}
+}
+
+proc load {stage {corner tt}} {
+  global out pdk scl
+  read_libs $corner
+  read_db $out/$stage.odb
+  read_corner_sdc $corner $out
+  set_placement_padding -global -left $::dpl_pad -right $::dpl_pad
+  set_rc $corner
+  set dont_use {}
+  foreach f {synth_exclude.cells pnr_exclude.cells} {
+    set h [open $pdk/libs.tech/librelane/$scl/$f]
+    lappend dont_use {*}[split [string trim [read $h]]]
+    close $h
+  }
+  set_dont_use $dont_use
 }
 
 proc report_stage {stage} {
