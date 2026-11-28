@@ -1,0 +1,159 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "36b12a99-ae4f-5028-9a79-6a4953c4952a")
+	(paper "A3")
+	(title_block
+		(title "GF180 RISC-V SoC carrier")
+		(date "2026-11-29")
+		(rev "A")
+		(company "")
+		(comment 1 "Carrier for the wafer.space chip-on-board module")
+		(comment 2 "Specification: hw/carrier/README.md")
+	)
+	(lib_symbols)
+	(text "Host: USB-C, RP2040 bridge, its flash. Power: 3.3 V, switched and measured module supply.\nModule: the wafer.space COB module, SDRAM, boot flash and its bus switch, GPIO header.\nIn each sheet a dashed box holds one chip, wired to its own parts; boxes and sheets connect through labels."
+		(exclude_from_sim no)
+		(at 30.48 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "c47611e1-7c01-5450-bd2e-cdd25038e5c4")
+	)
+	(sheet
+		(at 30.48 40.64)
+		(size 45.72 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "bd239286-dbb6-5c50-9a76-34d03ef00668")
+		(property "Sheetname" "Host"
+			(at 30.48 39.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "host.kicad_sch"
+			(at 30.48 66.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "carrier"
+				(path "/36b12a99-ae4f-5028-9a79-6a4953c4952a"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 86.36 40.64)
+		(size 45.72 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "31493e0e-0793-526a-8197-0cab0e8667b2")
+		(property "Sheetname" "Power"
+			(at 86.36 39.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 86.36 66.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "carrier"
+				(path "/36b12a99-ae4f-5028-9a79-6a4953c4952a"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 142.24 40.64)
+		(size 45.72 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "9f76348a-9b3d-5ea0-a5f1-eb63d839191a")
+		(property "Sheetname" "Module"
+			(at 142.24 39.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "module.kicad_sch"
+			(at 142.24 66.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "carrier"
+				(path "/36b12a99-ae4f-5028-9a79-6a4953c4952a"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
